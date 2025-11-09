@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Calculator</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 350px;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  .result {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #007bff;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Budget Calculator</h2>
+  <input type="number" id="total" placeholder="Enter total amount">
+  <input type="number" id="rent" placeholder="Room Rent %">
+  <input type="number" id="accessories" placeholder="Accessories %">
+  <input type="number" id="emergency" placeholder="Emergency %">
+  <input type="number" id="saving" placeholder="Saving %">
+  <button id="evaluate">Evaluate My Money</button>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+$(document).ready(function(){
+  $("#evaluate").click(function(){
+    let total = parseFloat($("#total").val());
+    let rent = parseFloat($("#rent").val());
+    let acc = parseFloat($("#accessories").val());
+    let emer = parseFloat($("#emergency").val());
+    let save = parseFloat($("#saving").val());
+
+    if (isNaN(total) || isNaN(rent) || isNaN(acc) || isNaN(emer) || isNaN(save)) {
+      alert("Please enter all values properly!");
+      return;
+    }
+
+    let sum = rent + acc + emer + save;
+    if (sum !== 100) {
+      alert("Percentages must total 100!");
+      return;
+    }
+
+    let rentAmt = (total * rent) / 100;
+    let accAmt = (total * acc) / 100;
+    let emerAmt = (total * emer) / 100;
+    let saveAmt = (total * save) / 100;
+
+    $("#result").html(`
+      Room Rent: ₹${rentAmt.toFixed(2)}<br>
+      Accessories: ₹${accAmt.toFixed(2)}<br>
+      Emergency: ₹${emerAmt.toFixed(2)}<br>
+      Saving: ₹${saveAmt.toFixed(2)}
+    `);
+  });
+});
+</script>
+</body>
+</html>
